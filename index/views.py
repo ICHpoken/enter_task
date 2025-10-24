@@ -26,9 +26,6 @@ def index(request):
     })
 
 
-from django.http import JsonResponse
-from app.models import Place
-
 def place_detail_json(request, place_id):
     try:
         place = Place.objects.get(id=place_id)
@@ -37,16 +34,11 @@ def place_detail_json(request, place_id):
 
     data = {
         "title": place.title,
-        "description_short": place.description_short or "",
-        "description_long": place.description_long or "",
-        "imgs": [img.image.url for img in place.images.all()],  # вот здесь исправлено
-        "coordinates": {
-            "lng": float(place.longitude),
-            "lat": float(place.latitude)
-        }
+        "description_short": place.description_short,
+        "description_long": place.description_long,
+        "imgs": [img.image.url for img in place.images.all()],
+        "coordinates": {"lng": place.longitude, "lat": place.latitude}
     }
-
-
     return JsonResponse(data)
 
 
