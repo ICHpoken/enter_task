@@ -1,26 +1,21 @@
 from django.contrib import admin
-from django.utils.html import format_html
+from adminsortable2.admin import SortableAdminBase, SortableInlineAdminMixin
 from .models import Place, PlaceImage
+from django.utils.html import format_html
 
-
-class PlaceImageInline(admin.TabularInline):
+class PlaceImageInline(SortableInlineAdminMixin, admin.TabularInline):
     model = PlaceImage
     extra = 1
-    fields = ('image', 'preview_image', 'position')
-    readonly_fields = ('preview_image',)
-
-    def preview_image(self, obj):
+    fields = ('preview', 'image', 'position',)
+    readonly_fields = ('preview',)
+    
+    def preview(self, obj):
         if obj.image:
-            return format_html(
-                '<img src="{}" style="max-height: 100px; width: auto; border-radius: 4px;" />',
-                obj.image.url
-            )
-        return "(Нет изображения)"
-    preview_image.short_description = "Превью"
-
+            return format_html('<img src="{}" style="max-height:100px; max-width:150px;"/>', obj.image.url)
+        return "-"
+    preview.short_description = "Превью"
 
 @admin.register(Place)
-class PlaceAdmin(admin.ModelAdmin):
+class PlaceAdmin(SortableAdminBase, admin.ModelAdmin):
     inlines = [PlaceImageInline]
-    list_display = ('title',)
-
+    list_display = ('title', 'id',)

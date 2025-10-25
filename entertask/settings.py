@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'index',
-    'app'
+    'app',
+    'adminsortable2'
 ]
 
 MIDDLEWARE = [
