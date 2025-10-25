@@ -1,9 +1,10 @@
 from django.db import models
+from ckeditor.fields import RichTextField
 
 class Place(models.Model):
     title = models.CharField(max_length=200)
-    description_short = models.TextField(blank=True)
-    description_long = models.TextField(blank=True)
+    description_short = RichTextField()
+    description_long = RichTextField()
     latitude = models.FloatField()
     longitude = models.FloatField()
 
