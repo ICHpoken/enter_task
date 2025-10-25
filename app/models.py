@@ -12,11 +12,17 @@ class Place(models.Model):
 
 
 class PlaceImage(models.Model):
-    place = models.ForeignKey(Place, related_name='images', on_delete=models.CASCADE)
-    image = models.ImageField(upload_to='places/', null=True, blank=True) 
+    place = models.ForeignKey(
+        Place,
+        related_name='images',
+        on_delete=models.CASCADE
+    )
+    image = models.ImageField(upload_to='places')
+    position = models.PositiveIntegerField(default=0)
 
     def __str__(self):
-        return f"Image for {self.place.title}"
+        return f"{self.position} — {self.place.title}"
+
 
 
 
